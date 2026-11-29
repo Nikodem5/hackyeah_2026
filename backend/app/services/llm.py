@@ -95,6 +95,10 @@ PROFILES: dict[str, ProviderProfile] = {
     # `strict` zostaje wyłączony: wymaga schematów z `additionalProperties: false` i wszystkimi
     # polami w `required`, a nasze narzędzia tego nie spełniają.
     "openai": ProviderProfile(stateless_reasoning=True, json_tokens_param="max_completion_tokens"),
+    # Kimi K3 (Moonshot, https://api.moonshot.ai/v1): Responses API bez stanu po stronie serwera
+    # (`store` zawsze false, `encrypted_content` zawsze null), więc rozumowanie odsyłamy
+    # w historii jak przy DeepSeek. Chat Completions zna `max_completion_tokens`.
+    "kimi": ProviderProfile(json_tokens_param="max_completion_tokens"),
 }
 
 
@@ -264,13 +268,21 @@ class ResponsesProvider:
             raise LLMError("Brak odpowiedzi modelu")
         usage = response.usage
         if usage:
-            cached = usage.input_tokens_details.cached_tokens if usage.input_tokens_details else 0
+            input_details = usage.input_tokens_details
+            cached = input_details.cached_tokens if input_details else 0
+            # Kimi raportuje osobno zapis do cache (`input_tokens_details.cache_write_tokens`);
+            # u innych dostawców pola nie ma.
+            cache_write = getattr(input_details, "cache_write_tokens", None) or 0
+            details = getattr(usage, "output_tokens_details", None)
+            reasoning = getattr(details, "reasoning_tokens", None) or 0
             logger.info(
-                "LLM turn: status=%s in=%s cached=%s out=%s",
+                "LLM turn: status=%s in=%s cached=%s cache_write=%s out=%s reasoning=%s",
                 response.status,
                 usage.input_tokens,
                 cached,
+                cache_write,
                 usage.output_tokens,
+                reasoning,
             )
         if response.status == "incomplete":
             reason = response.incomplete_details.reason if response.incomplete_details else None

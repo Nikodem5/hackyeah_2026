@@ -175,6 +175,32 @@ async def test_openai_profile_is_stateless_with_encrypted_reasoning():
     assert responses.kwargs["include"] == ["reasoning.encrypted_content"]
 
 
+async def test_kimi_profile_resends_reasoning_without_server_state():
+    # Kimi: `store` zawsze false i brak `encrypted_content`, więc nie prosimy o nie.
+    llm, responses = service([done([])], llm_provider="kimi", profile="kimi")
+    await collect(llm)
+    assert "store" not in responses.kwargs
+    assert "include" not in responses.kwargs
+    assert "strict" not in responses.kwargs["tools"][0]
+    assert responses.kwargs["reasoning"] == {"effort": "low"}
+    assert PROFILES["kimi"].json_tokens_param == "max_completion_tokens"
+
+
+async def test_turn_log_includes_cache_writes_and_reasoning(caplog):
+    event = done([])
+    event.response.usage = NS(
+        input_tokens=48000,
+        # Kształt jak w odpowiedzi Kimi: zapis do cache w `input_tokens_details`.
+        input_tokens_details=NS(cached_tokens=46000, cache_write_tokens=1500),
+        output_tokens=900,
+        output_tokens_details=NS(reasoning_tokens=700),
+    )
+    llm, _ = service([event], profile="kimi")
+    with caplog.at_level("INFO"):
+        await collect(llm)
+    assert "cached=46000 cache_write=1500 out=900 reasoning=700" in caplog.text
+
+
 def test_unknown_provider_is_rejected():
     with pytest.raises(ValueError):
         create_provider(Settings(database_url="x", llm_api_key="k", llm_provider="nieznany"))

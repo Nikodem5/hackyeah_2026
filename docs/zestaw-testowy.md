@@ -64,3 +64,5 @@ Najpewniejsze do testu (jedna oczywista innowacja): #1, #2, #3, #6, #7, #8, #17,
 ## Wyniki
 
 - 2026-10-04 01:39 (main): top 1: 31/35, top 3: 35/35, top 5: 35/35, brak dopasowania: 1/1, błędy: 0
+- 2026-11-29 20:35 (kimi-k3.1-pro, reasoning low): top 1: 31/35, top 3: 34/35, top 5: 34/35, brak dopasowania: 1/1, błędy: 0
+- 2026-11-29 21:04 (deepseek-flash, same day): top 1: 31/35, top 3: 35/35, top 5: 35/35, brak dopasowania: 1/1, błędy: 0
