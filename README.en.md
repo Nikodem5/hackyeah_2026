@@ -81,7 +81,7 @@ Results from one run per model, the same day (29 Nov 2026), on the same 36 cases
 | Input served from cache | 97% | 95% |
 | Cost per case | $0.044 | $0.0024 off-peak / $0.0047 peak |
 
-Both models missed the top spot on the same four cases. Kimi returns shorter shortlists, which the top-3 metric doesn't reward. It is also clearly more expensive per case, partly because the same Polish prompt comes to about 20% more tokens with its tokenizer. One run on 36 cases is a small sample, so these are numbers, not a verdict.
+Both models missed the top spot on the same four cases. Kimi returns shorter shortlists, which the top-3 metric doesn't reward. It is also clearly more expensive per case, partly because the same Polish prompt comes to about 20% more tokens with its tokenizer. One run on 36 cases is a small sample, so these are numbers, not a verdict. The full write-up, with per-case differences, a full UI conversation per model, what broke and how to reproduce it, is in **[KIMI_BENCHMARK.md](KIMI_BENCHMARK.md)**.
 
 ## Running it
 
