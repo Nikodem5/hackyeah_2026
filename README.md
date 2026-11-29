@@ -1,5 +1,7 @@
 # Splot
 
+*English: [README.en.md](README.en.md) (what Splot is, why it exists, how the AI works, Kimi K3.1 Pro results).*
+
 Splot pomaga znaleźć sprawdzone rozwiązanie problemu społecznego w Bibliotece Innowacji Społecznych ROPS Kraków. Mieszkaniec, pracownik OPS albo urzędnik gminy opisuje sprawę swoimi słowami, AI dopytuje o szczegóły i pokazuje do pięciu innowacji, które już działają w Małopolsce, z wyjaśnieniem, dlaczego pasują. Wokół tego jest wszystko, czego potrzeba dalej: biblioteka wiedzy, kreator pomysłów, karta wdrożenia dla instytucji, kontakt z ROPS bez zakładania konta i panel dla pracowników ROPS.
 
 **Demo:** https://splot.drogos.dev/ · **Film:** https://youtu.be/W2gabERpP3E · **Masz kilka minut?** [SEDZIA.md](SEDZIA.md)
